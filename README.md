@@ -1,11 +1,12 @@
 <div align="center">
   <img src="public/images/Z1Nbo5bqstJ98Lho_Suburbia-OG.png" alt="Suburbia Logo" width="120" />
   
-  <h1>Suburbia Skateboards</h1>
+  <h1>ADHAVAN — Interactive 3D Skateboard Storefront</h1>
   
   <p>
     <strong>A high-performance, interactive 3D e-commerce storefront.</strong><br>
-    Built with Next.js, WebGL, and static local data for unparalleled speed and autonomy.
+    Built with Next.js, WebGL, and static local data for unparalleled speed and autonomy.<br>
+    Recreated as a 1:1 study and published on GitHub Pages by <strong>Adhavan T S B</strong>.
   </p>
 
   <div>
@@ -77,3 +78,17 @@ The project utilizes [Bun](https://bun.sh/) as its primary package manager and r
    ```
 
 The application will be running locally at `http://localhost:3000`.
+
+## Deployment
+
+The production site is a fully static Next.js export hosted on **GitHub Pages** at:
+
+**https://adhavantsb.github.io/AD-SkatingBoard_Ecom/**
+
+Every push to `main` builds the site with `GITHUB_PAGES=true` and deploys `out/` through the workflow in `.github/workflows/deploy-pages.yml`. The export uses the `/AD-SkatingBoard_Ecom` base path, and `scripts/prefix-pages-assets.mjs` prefixes the raw public-asset URLs used by the CSS and three.js loaders. No server runtime, database, or paid hosting is required.
+
+## Credits & Licence
+
+This project is a replica of the open-source [Suburbia Skateboards](https://github.com/wistant/suburbia) storefront created by [wistant](https://github.com/wistant), used under the [Apache License 2.0](LICENSE). All original design, 3D assets, product artwork, and code remain the work of their respective authors and are credited here; this repository does not claim authorship of them.
+
+GitHub Pages adaptation, build configuration, and deployment are maintained by **Adhavan T S B** ([@ADHAVANTSB](https://github.com/ADHAVANTSB)).

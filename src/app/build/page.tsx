@@ -9,29 +9,10 @@ import { customizerSettings } from "@/data/customizer";
 import Preview from "./Preview";
 import Controls from "./Controls";
 import Loading from "./Loading";
+import { DefaultsFromUrl } from "./DefaultsFromUrl";
 
-type SearchParams = {
-  wheel?: string;
-  deck?: string;
-  truck?: string;
-  bolt?: string;
-};
-
-export default async function Page(props: {
-  searchParams: Promise<SearchParams>;
-}) {
-  const searchParams = await props.searchParams;
-
+export default function Page() {
   const { wheels, decks, metals } = customizerSettings;
-
-  const defaultWheel =
-    wheels.find((wheel: import("@/data/types").CustomizerWheel) => wheel.uid === searchParams.wheel) ?? wheels[0];
-  const defaultDeck =
-    decks.find((deck: import("@/data/types").CustomizerDeck) => deck.uid === searchParams.deck) ?? decks[0];
-  const defaultTruck =
-    metals.find((metal: import("@/data/types").CustomizerMetal) => metal.uid === searchParams.truck) ?? metals[0];
-  const defaultBolt =
-    metals.find((metal: import("@/data/types").CustomizerMetal) => metal.uid === searchParams.bolt) ?? metals[0];
 
   const wheelTextureURLs = wheels
     .map((texture: import("@/data/types").CustomizerWheel) => texture.texture.url)
@@ -43,11 +24,12 @@ export default async function Page(props: {
   return (
     <div className="flex min-h-screen flex-col lg:flex-row">
       <CustomizerControlsProvider
-        defaultWheel={defaultWheel}
-        defaultDeck={defaultDeck}
-        defaultTruck={defaultTruck}
-        defaultBolt={defaultBolt}
+        defaultWheel={wheels[0]}
+        defaultDeck={decks[0]}
+        defaultTruck={metals[0]}
+        defaultBolt={metals[0]}
       >
+        <DefaultsFromUrl wheels={wheels} decks={decks} metals={metals} />
         <div className="relative aspect-square shrink-0 bg-[#3a414a] lg:aspect-auto lg:grow">
           <div className="absolute inset-0">
             <Preview
